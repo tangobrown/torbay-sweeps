@@ -40,7 +40,7 @@
   --shadow-card: 0 18px 40px -20px rgba(0, 0, 0, 0.25);
   --shadow-dropdown: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
 
-  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee: marquee var(--marquee-duration, 55s) linear infinite;
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
