@@ -4,12 +4,13 @@ import { ArrowRight, Check } from "lucide-react";
 
 import cctvCamera from "@/assets/images/cctv-camera-stove.jpg";
 import hetas from "@/assets/images/hetas-logo.jpg";
-import heroImage from "@/assets/images/install-wide.jpg";
+import heroImage from "@/assets/images/hero-rooftops.jpg";
 import rooftops from "@/assets/images/rooftops-cutout.png";
 import van from "@/assets/images/torbay-sweeps-van.jpg";
 import { ArrowButton } from "@/components/Button";
 import { Marquee } from "@/components/Marquee";
 import { QuoteSection } from "@/components/QuoteSection";
+import { ScrollDownBadge } from "@/components/ScrollDownBadge";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { ServicesCarousel } from "@/components/ServicesCarousel";
 import { Testimonials } from "@/components/Testimonials";
@@ -59,7 +60,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate flex min-h-[560px] items-center overflow-hidden bg-[#111] md:min-h-[680px]">
+      <section className="relative isolate flex min-h-[600px] items-center overflow-hidden bg-[#111] md:min-h-[720px]">
         <Image
           src={heroImage}
           alt=""
@@ -67,22 +68,19 @@ export default function HomePage() {
           preload
           sizes="100vw"
           placeholder="blur"
-          className="-z-10 object-cover"
+          className="-z-10 object-cover object-[70%_center]"
         />
-        <div
-          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,8,8,.88)_0%,rgba(8,8,8,.65)_50%,rgba(8,8,8,.3)_100%)]"
-          aria-hidden
-        />
-        <Container className="py-20 md:py-24">
-          <div className="flex max-w-[720px] flex-col gap-7">
-            <h1 className="font-heading text-[clamp(40px,6vw,72px)] leading-[1.04] text-white">
+        <div className="absolute inset-0 -z-10 bg-[rgba(8,8,8,.72)]" aria-hidden />
+        <Container className="pt-20 pb-36 md:pt-24 md:pb-44">
+          <div className="mx-auto flex max-w-[1000px] flex-col items-center gap-7 text-center">
+            <h1 className="font-heading text-[clamp(40px,6vw,76px)] leading-[1.06] text-white">
               Chimney Sweeping &amp; Stove Installations
             </h1>
-            <p className="max-w-[580px] text-[clamp(16px,1.6vw,19px)] leading-[1.6] font-light text-soft-dark">
+            <p className="max-w-[680px] text-[clamp(16px,1.6vw,20px)] leading-[1.6] font-medium text-soft-dark">
               Expert chimney sweeping and maintenance across Brixham, Paignton, Torquay, the South Hams and surrounding
               areas.
             </p>
-            <div className="flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
+            <div className="flex w-full flex-col gap-3 min-[420px]:w-auto min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:justify-center">
               <ArrowButton href="#contact" className="justify-between min-[420px]:justify-start">
                 Get a free quote
               </ArrowButton>
@@ -92,6 +90,7 @@ export default function HomePage() {
             </div>
           </div>
         </Container>
+        <ScrollDownBadge href="#services" className="absolute bottom-8 left-1/2 -translate-x-1/2 md:bottom-10" />
       </section>
 
       {/* Trust strip */}
