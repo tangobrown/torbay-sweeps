@@ -15,7 +15,51 @@ const samePath = (p: string | null, href: string) => !!p && (p === href || `${p}
 
 /** Reads the pathname for active states. Wrapped in Suspense by the layout. */
 export function RoutedHeader() {
-  return <Header pathname={usePathname()} />;
+  const pathname = usePathname();
+  useScrollToTopOnNavigate(pathname);
+  return <Header pathname={pathname} />;
+}
+
+// Next.js re-renders synchronously inside its own popstate handler, so back/forward can't be
+// told apart from a link click by the time the pathname changes. Instead, remember when a
+// same-site link (to another page, not an in-page #anchor) was clicked, and only reset
+// scroll for those navigations. Back/forward keeps the browser's restored position.
+let lastLinkClick = -Infinity;
+if (typeof window !== "undefined") {
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      if (!(a instanceof HTMLAnchorElement) || a.target === "_blank" || a.origin !== location.origin) return;
+      if (a.hash && a.pathname === location.pathname) return; // in-page anchor
+      lastLinkClick = performance.now();
+    },
+    { capture: true },
+  );
+}
+
+/**
+ * Next's <Link> scrolls to the top of the new *page* segment, which sits below the sticky
+ * header in the layout, so visitors land one header-height down. Reset to the very top on
+ * every route change instead, except for back/forward (keep the browser's restored position)
+ * and links to an in-page anchor.
+ */
+function useScrollToTopOnNavigate(pathname: string | null) {
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (performance.now() - lastLinkClick > 5000) return; // not from a link click (e.g. back/forward)
+    lastLinkClick = -Infinity;
+    if (window.location.hash) return; // e.g. /#services: let the browser scroll to the anchor
+    // Run after Next's own scroll handling for the new segment.
+    const id = requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
 }
 
 export function Header({ pathname }: { pathname: string | null }) {

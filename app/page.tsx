@@ -97,10 +97,10 @@ export default function HomePage() {
       {/* Trust strip */}
       <section aria-label="Why choose us" className="bg-black-2">
         <Container>
-          <ul className="grid grid-cols-1 gap-x-4 gap-y-3 py-[22px] text-sm text-soft-dark-2 min-[480px]:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-x-4 gap-y-3.5 py-6 text-base font-semibold text-white min-[480px]:grid-cols-2 lg:grid-cols-4">
             {trust.map((t) => (
-              <li key={t} className="flex items-center gap-2.5">
-                <Check className="size-4 shrink-0 text-brand" strokeWidth={3} aria-hidden />
+              <li key={t} className="flex items-center gap-3">
+                <Check className="size-5 shrink-0 text-brand" strokeWidth={3} aria-hidden />
                 {t}
               </li>
             ))}
@@ -125,18 +125,19 @@ export default function HomePage() {
               <li key={s.slug} className="flex">
                 <Link
                   href={serviceHref(s.slug)}
-                  className="group relative flex w-full flex-col gap-[18px] rounded-[18px] border border-line-2 bg-white px-7 py-8 text-ink transition duration-200 hover:-translate-y-[3px] hover:border-brand hover:shadow-card"
+                  className="group relative flex w-full flex-col gap-[18px] rounded-[18px] bg-brand px-7 py-8 text-[#111] transition duration-200 hover:-translate-y-[3px] hover:bg-brand-hover hover:shadow-card focus-visible:outline-ink"
                 >
-                  <ServiceIcon name={s.card.icon} />
+                  <ServiceIcon name={s.card.icon} className="size-11 text-[#111]" />
                   <h3 className="font-heading text-xl tracking-normal">{s.card.title}</h3>
-                  <p className="flex-1 text-[15px] leading-[1.6] font-light text-ink-4">{s.card.body}</p>
-                  <span className="flex items-center gap-2 text-sm font-semibold">
+                  <p className="flex-1 text-[15px] leading-[1.6] text-[#111]/80">{s.card.body}</p>
+                  <span className="flex items-center gap-2.5 text-sm font-semibold">
                     Learn more
-                    <ArrowRight
-                      className="size-3.5 text-brand-ink transition-transform group-hover:translate-x-0.5"
-                      strokeWidth={2.4}
-                      aria-hidden
-                    />
+                    <span className="grid size-7 place-items-center rounded-full bg-[#111]" aria-hidden>
+                      <ArrowRight
+                        className="size-3.5 text-brand transition-transform group-hover:translate-x-0.5"
+                        strokeWidth={2.4}
+                      />
+                    </span>
                     <span className="sr-only">about {s.title.toLowerCase()}</span>
                   </span>
                 </Link>

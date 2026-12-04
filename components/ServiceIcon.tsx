@@ -13,7 +13,14 @@ const icons: Record<IconName, LucideIcon> = {
   clipboard: ClipboardCheck,
 };
 
-export function ServiceIcon({ name, className = "size-11" }: { name: IconName; className?: string }) {
+export function ServiceIcon({
+  name,
+  className = "size-11 text-brand-icon",
+}: {
+  name: IconName;
+  /** Size and colour classes. Defaults to the orange line icon used on white. */
+  className?: string;
+}) {
   const Icon = icons[name];
-  return <Icon className={`text-brand-icon ${className}`} strokeWidth={1.5} aria-hidden />;
+  return <Icon className={className} strokeWidth={1.5} aria-hidden />;
 }
