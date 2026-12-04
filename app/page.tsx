@@ -179,7 +179,7 @@ export default function HomePage() {
       </section>
 
       {/* Marquee */}
-      <section className="relative isolate h-[420px] overflow-hidden bg-[linear-gradient(180deg,#7fb0e6_0%,#a9cbef_60%,#cfe2f6_100%)] md:h-[640px]">
+      <section className="relative isolate h-[420px] overflow-hidden bg-[linear-gradient(180deg,#7fb0e6_0%,#a9cbef_60%,#cfe2f6_100%)] md:h-[640px] lg:h-[760px]">
         <Image
           src={rooftops}
           alt="Row of terraced rooftops and chimney stacks against a blue sky"
