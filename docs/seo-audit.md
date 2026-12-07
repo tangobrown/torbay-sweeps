@@ -61,11 +61,33 @@ Legacy WordPress paths: `/feed/` and `/comments/feed/` (live RSS feeds) redirect
 - **H1 wording** changed slightly on two pages (`Chimney Sweeps` → `Chimney sweeping`, `Contact us` → `Get in touch`). Titles and descriptions are unchanged, so this is low risk.
 - **Analytics:** the live site has no analytics or Search Console verification tag, so nothing needs carrying over.
 
+## Post-launch crawl (7 December 2026)
+
+A DataForSEO crawl of the live domain once it was on Vercel:
+
+- **14 pages crawled**, all 200, all with self-referencing canonicals. Score 94.5–97.1 (live WordPress baseline: 95.2–98.2, but see below for what the remaining flags mean).
+- **Redirects:** `www` → apex 308, `http` → `https` 308, missing trailing slash → slashed URL 308. All permanent.
+- **`/thanks/`** was not crawled (not linked, `noindex`), as intended.
+- **No broken links, no non-indexable pages, no spelling issues** (British spellings excluded).
+
+Fixed after the crawl:
+
+- **Render-blocking CSS** (flagged on every page): the stylesheet is now inlined in the HTML (`experimental.inlineCss`). Lighthouse mobile no longer flags render-blocking requests; scores 0.91–0.97.
+- **Logo alt text** was empty; it is now "Torbay Sweeps & Stoves home".
+- **FAQPage warnings:** added `text` to each question. The earlier `answerCount` error is confirmed gone.
+
+Remaining flags, not worth changing:
+
+- **"No image alt"**: the hero and testimonial background photos are decorative and correctly use `alt=""` so screen readers skip them.
+- **"No image title"**: `title` attributes on images have no SEO value.
+- **"Low content rate"**: a ratio of text to HTML size. Every modern React site trips this; the old site did too.
+- **"Low character count"** on `/contact/` and `/quote/` (142 and 157 words; the old pages had 213 and 219, mostly repeated testimonials). Adding a short "what happens next" paragraph to `/quote/` would lift it, if Pete wants to supply the wording.
+
 ## Launch checklist
 
-1. In Vercel, add `torbaysweeps.co.uk` as the primary domain and `www.torbaysweeps.co.uk` as a redirect to it (the live site redirects www → apex with a 301).
-2. Make sure `http://` redirects to `https://` (Vercel does this by default).
-3. Switch DNS, then request `https://torbaysweeps.co.uk/sitemap.xml` and spot-check a few URLs.
+1. ~~In Vercel, add `torbaysweeps.co.uk` as the primary domain and `www.torbaysweeps.co.uk` as a permanent (308) redirect to it.~~ Done.
+2. ~~Make sure `http://` redirects to `https://`.~~ Done (308).
+3. ~~Switch DNS and spot-check URLs.~~ Done.
 4. In Google Search Console, submit `https://torbaysweeps.co.uk/sitemap.xml`, and use URL Inspection on the home page and the top service pages.
 5. Watch Search Console's Pages and Performance reports for two to four weeks.
-6. Re-run the DataForSEO crawl against the live domain after launch.
+6. ~~Re-run the DataForSEO crawl against the live domain after launch.~~ Done; see above.

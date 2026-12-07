@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Tailwind's CSS is small, and most visitors arrive once from search, so put it in the
+    // HTML rather than a render-blocking <link>. Improves first paint on mobile.
+    inlineCss: true,
+  },
   // Match the old WordPress permalinks (which all ended in a slash).
   trailingSlash: true,
   turbopack: {

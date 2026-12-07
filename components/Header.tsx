@@ -90,10 +90,10 @@ export function Header({ pathname }: { pathname: string | null }) {
         Skip to content
       </a>
       <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-6 py-3.5 sm:gap-5">
-        <Link href="/" className="shrink-0 rounded-md" aria-label="Torbay Sweeps & Stoves — home">
+        <Link href="/" className="shrink-0 rounded-md">
           <Image
             src={logo}
-            alt=""
+            alt="Torbay Sweeps & Stoves home"
             className="h-[38px] w-auto sm:h-[44px]"
             sizes="120px"
             loading="eager"
