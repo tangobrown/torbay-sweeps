@@ -34,7 +34,7 @@ export async function sendEnquiryEmail(e: Enquiry) {
     ["Postcode", e.postcode],
     ["Service", e.service],
     ["Preferred contact", e.preferredContact ?? ""],
-    ["Message", e.message],
+    [e.kind === "quote" ? "Further information" : "Message", e.message],
   ].filter(([, v]) => v) as [string, string][];
 
   const text = `${label} from torbaysweeps.co.uk\n\n` + fields.map(([k, v]) => `${k}: ${v}`).join("\n");

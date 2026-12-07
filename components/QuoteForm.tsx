@@ -101,6 +101,24 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
           <SelectChevron tone="dark" />
         </div>
       </Field>
+      <Field
+        id={id("message")}
+        label="Further information"
+        error={errors.message?.message}
+        tone="dark"
+        className="col-span-full"
+      >
+        <textarea
+          id={id("message")}
+          rows={4}
+          maxLength={5000}
+          placeholder="Anything else we should know? E.g. type of fire or stove, when it was last swept, access to the roof…"
+          aria-invalid={!!errors.message}
+          aria-describedby={describedBy("message")}
+          className={`${controlCls("dark")} resize-y`}
+          {...register("message")}
+        />
+      </Field>
       {serverError && (
         <p className="col-span-full rounded-[10px] border border-error-dark/40 px-4 py-3 text-sm text-error-dark" role="alert">
           {serverError}
