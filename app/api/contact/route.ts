@@ -29,13 +29,13 @@ export async function POST(req: NextRequest) {
 
   if (!isMailConfigured()) {
     if (process.env.NODE_ENV === "production") {
-      console.error("[contact] SMTP is not configured; enquiry not sent.");
+      console.error("[contact] Postmark is not configured (POSTMARK_SERVER_TOKEN, MAIL_FROM); enquiry not sent.");
       return NextResponse.json(
         { error: "Our form isn’t working right now. Please call or email us instead." },
         { status: 500 },
       );
     }
-    console.info("[contact] SMTP not configured (dev). Enquiry:", parsed.data);
+    console.info("[contact] Postmark not configured (dev). Enquiry:", parsed.data);
     return NextResponse.json({ ok: true });
   }
 

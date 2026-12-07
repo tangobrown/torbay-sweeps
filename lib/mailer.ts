@@ -1,23 +1,28 @@
 import "server-only";
-import nodemailer from "nodemailer";
 
 import type { Enquiry } from "./enquiry";
+
+const POSTMARK_URL = "https://api.postmarkapp.com/email";
 
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+/** Quote a display name for an address header, e.g. `"Smith, Jo" <jo@example.com>`. */
+const formatAddress = (name: string, email: string) => `"${name.replace(/["\\\r\n]/g, "")}" <${email}>`;
+
 export function isMailConfigured() {
-  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+  return Boolean(process.env.POSTMARK_SERVER_TOKEN && process.env.MAIL_FROM);
 }
 
-function transporter() {
-  const port = Number(process.env.SMTP_PORT ?? 587);
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port,
-    secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-  });
+export class PostmarkError extends Error {
+  constructor(
+    readonly status: number,
+    readonly errorCode: number | undefined,
+    message: string,
+  ) {
+    super(`Postmark ${status}${errorCode != null ? ` (ErrorCode ${errorCode})` : ""}: ${message}`);
+    this.name = "PostmarkError";
+  }
 }
 
 export async function sendEnquiryEmail(e: Enquiry) {
@@ -45,12 +50,31 @@ export async function sendEnquiryEmail(e: Enquiry) {
       .join("") +
     `</table>`;
 
-  await transporter().sendMail({
-    from: process.env.MAIL_FROM ?? process.env.SMTP_USER,
-    to: process.env.MAIL_TO ?? "peter@torbaysweeps.co.uk",
-    replyTo: e.email ? { name: e.name, address: e.email } : undefined,
-    subject: `${label}: ${e.name}${e.service ? ` – ${e.service}` : ""}${e.postcode ? ` (${e.postcode})` : ""}`,
-    text,
-    html,
+  const res = await fetch(POSTMARK_URL, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "X-Postmark-Server-Token": process.env.POSTMARK_SERVER_TOKEN!,
+    },
+    body: JSON.stringify({
+      From: process.env.MAIL_FROM,
+      To: process.env.MAIL_TO || "peter@torbaysweeps.co.uk",
+      ReplyTo: e.email ? formatAddress(e.name, e.email) : undefined,
+      Subject: `${label}: ${e.name}${e.service ? ` – ${e.service}` : ""}${e.postcode ? ` (${e.postcode})` : ""}`,
+      TextBody: text,
+      HtmlBody: html,
+      Tag: e.kind === "quote" ? "quote-request" : "contact-message",
+      MessageStream: process.env.POSTMARK_MESSAGE_STREAM || "outbound",
+      TrackOpens: false,
+      TrackLinks: "None",
+    }),
+    signal: AbortSignal.timeout(10_000),
+    cache: "no-store",
   });
+
+  if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as { ErrorCode?: number; Message?: string } | null;
+    throw new PostmarkError(res.status, body?.ErrorCode, body?.Message ?? res.statusText);
+  }
 }

@@ -2,31 +2,33 @@
 
 Website for [torbaysweeps.co.uk](https://torbaysweeps.co.uk): a family-run chimney sweep and HETAS approved stove installer in Torbay, Devon.
 
-Built with **Next.js 16 (App Router, Cache Components)**, **React 19**, **Tailwind CSS v4** and TypeScript. Every page is prerendered as static HTML, and the quote and contact forms post to a small route handler that sends email with Nodemailer over SMTP.
+Built with **Next.js 16 (App Router, Cache Components)**, **React 19**, **Tailwind CSS v4** and TypeScript. Every page is prerendered as static HTML, and the quote and contact forms post to a small route handler that sends email through the [Postmark](https://postmarkapp.com) API.
 
 ## Getting started
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in the SMTP settings
+cp .env.example .env.local   # then add the Postmark token
 npm run dev                  # http://localhost:3000
 ```
 
 Other scripts: `npm run build`, `npm start`, `npm run lint`.
 
-In development the forms work without SMTP: the enquiry is logged to the terminal and the form shows its success state. In production a missing SMTP config returns an error, and the form asks the visitor to call or email instead, so no enquiry is silently lost.
+In development the forms work without Postmark: the enquiry is logged to the terminal and the form shows its success state. In production a missing Postmark config returns an error, and the form asks the visitor to call or email instead, so no enquiry is silently lost.
 
 ## Environment variables
 
 | Name | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin, used for metadata, the sitemap and JSON-LD. Defaults to `https://torbaysweeps.co.uk`. |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` | SMTP server. Use port 587 with `SMTP_SECURE=false` (STARTTLS) or port 465 with `true`. |
-| `SMTP_USER`, `SMTP_PASS` | SMTP credentials. For Microsoft 365 or Google Workspace, use an app password. |
-| `MAIL_FROM` | Sender. It must be an address the SMTP account may send as. |
+| `POSTMARK_SERVER_TOKEN` | Server API token from Postmark (**Servers → your server → API Tokens**). Keep it secret. |
+| `POSTMARK_MESSAGE_STREAM` | Transactional stream ID. Defaults to `outbound`. |
+| `MAIL_FROM` | Sender, e.g. `Torbay Sweeps website <no-reply@torbaysweeps.co.uk>`. Must be on a domain verified in Postmark. |
 | `MAIL_TO` | Where enquiries go. Defaults to `peter@torbaysweeps.co.uk`. |
 
 On Vercel, add these under **Project → Settings → Environment Variables**.
+
+Each enquiry is sent with Reply-To set to the customer, so replying in the inbox answers them directly. Messages are tagged `quote-request` or `contact-message` in Postmark's activity log, and open and link tracking are off. To check the setup without delivering mail, set `POSTMARK_SERVER_TOKEN=POSTMARK_API_TEST`: Postmark validates the request and sends nothing.
 
 ## Project structure
 
@@ -36,7 +38,7 @@ app/
   page.tsx                   Home
   [slug]/page.tsx            the 8 service pages (one template, statically generated)
   about/ information/ contact/ privacy-policy/
-  api/contact/route.ts       form handler: zod validation, honeypot, rate limit, SMTP
+  api/contact/route.ts       form handler: zod validation, honeypot, rate limit, Postmark
   sitemap.ts robots.ts opengraph-image.jpg icon.png apple-icon.png not-found.tsx
 components/                  Header (dropdown + mobile drawer), Footer, PageHero, QuoteSection,
                              QuoteForm, ContactForm, ServicesCarousel, Testimonials, Accordion, …
