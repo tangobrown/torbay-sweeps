@@ -37,7 +37,7 @@ app/
   layout.tsx                 fonts, header, footer, LocalBusiness JSON-LD
   page.tsx                   Home
   [slug]/page.tsx            the 8 service pages (one template, statically generated)
-  about/ information/ contact/ privacy-policy/
+  about/ information/ contact/ quote/ thanks/ privacy-policy/
   api/contact/route.ts       form handler: zod validation, honeypot, rate limit, Postmark
   sitemap.ts robots.ts opengraph-image.jpg icon.png apple-icon.png not-found.tsx
 components/                  Header (dropdown + mobile drawer), Footer, PageHero, QuoteSection,
@@ -86,7 +86,8 @@ Headings are designed in **Alfabet**, a licensed font the client must supply. Un
 
 ## SEO notes
 
-- URLs match the old WordPress site, including trailing slashes, so existing rankings carry over. `/quote/`, `/faq/`, `/faqs/` and `/services/*` redirect permanently.
+- URLs match the old WordPress site, including trailing slashes, so existing rankings carry over with no redirects. `/pricing/` (empty on the old site) is intentionally dropped. `/faq/`, `/faqs/` and `/services/*` redirect as a safety net. See `docs/seo-audit.md` for the full URL map and audit.
+- `/thanks/` is `noindex`. Every host other than `torbaysweeps.co.uk` (Vercel previews, `*.vercel.app`) sends `X-Robots-Tag: noindex`.
 - Titles and meta descriptions are ported from the live site.
 - Structured data covers `HomeAndConstructionBusiness` (site-wide), `Service` and `BreadcrumbList` (service pages), and `FAQPage` (`/information/`).
 - With Cache Components, a page that calls `notFound()` has already started streaming, so it would return a 200. `proxy.ts` checks top-level paths first so unknown URLs get a true 404.

@@ -1,17 +1,18 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { formServiceOptions } from "@/content/services";
-import { site } from "@/content/site";
 import { enquirySchema, sendEnquiry, type Enquiry, type EnquiryInput, type FormStatus } from "@/lib/enquiry";
 
 import { controlCls, Field, Honeypot, SelectChevron, SubmitButton } from "./form-fields";
 
 export function ContactForm() {
   const uid = useId();
+  const router = useRouter();
   const [status, setStatus] = useState<FormStatus>("idle");
   const [serverError, setServerError] = useState<string | null>(null);
   const {
@@ -32,36 +33,13 @@ export function ContactForm() {
     if (res.ok) {
       setStatus("success");
       reset();
+      router.push("/thanks/");
     } else {
       setStatus("error");
       setServerError(res.error);
     }
   });
 
-  if (status === "success") {
-    return (
-      <div className="flex flex-col gap-3.5 rounded-[22px] bg-white p-8 text-ink sm:p-11" role="status">
-        <div className="grid size-[52px] place-items-center rounded-full bg-brand text-[22px] font-bold" aria-hidden>
-          ✓
-        </div>
-        <h2 className="font-heading text-[28px]">Thanks — message sent.</h2>
-        <p className="text-base leading-relaxed font-light text-ink-3">
-          Pete will be in touch within one working day. Need us sooner? Call{" "}
-          <a href={site.phoneHref} className="font-semibold text-brand-ink underline underline-offset-2 hover:text-ink">
-            {site.phone}
-          </a>
-          .
-        </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="self-start text-sm font-semibold text-brand-ink hover:text-ink"
-        >
-          Send another message
-        </button>
-      </div>
-    );
-  }
 
   const id = (n: string) => `${uid}-${n}`;
   const describedBy = (n: keyof EnquiryInput) => (errors[n] ? `${id(n)}-error` : undefined);
@@ -170,7 +148,7 @@ export function ContactForm() {
           {serverError}
         </p>
       )}
-      <SubmitButton submitting={status === "submitting"}>Send message</SubmitButton>
+      <SubmitButton submitting={status === "submitting" || status === "success"}>Send message</SubmitButton>
     </form>
   );
 }

@@ -141,12 +141,12 @@ export function Header({ pathname }: { pathname: string | null }) {
             <Phone className="size-4 text-brand" strokeWidth={2} aria-hidden />
             <span className="hidden sm:inline">{site.phone}</span>
           </a>
-          <a
-            href="#contact"
+          <Link
+            href="/quote/"
             className="rounded-full bg-brand px-4 py-2.5 text-[15px] font-semibold whitespace-nowrap text-[#111] transition-colors hover:bg-brand-hover sm:px-[22px] sm:py-3 sm:text-base"
           >
             Free Quote
-          </a>
+          </Link>
           <button
             type="button"
             className="grid size-10 place-items-center rounded-full border border-white/15 text-white lg:hidden"
@@ -402,13 +402,13 @@ function MobileNav({
           )}
         </ul>
         <div className="mt-8 flex flex-col gap-3">
-          <a
-            href="#contact"
+          <Link
+            href="/quote/"
             onClick={onClose}
             className="rounded-full bg-brand px-6 py-4 text-center font-semibold text-[#111] hover:bg-brand-hover"
           >
             Get a free quote
-          </a>
+          </Link>
           <a
             href={site.phoneHref}
             className="flex items-center justify-center gap-2 rounded-full border border-[#3a3a3a] px-6 py-4 font-medium text-white"

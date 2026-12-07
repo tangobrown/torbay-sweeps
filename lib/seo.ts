@@ -3,9 +3,21 @@ import type { Metadata } from "next";
 import { services, serviceHref } from "@/content/services";
 import { site } from "@/content/site";
 
-export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+export function pageMetadata({
+  title,
+  description,
+  path,
+  noindex = false,
+}: {
+  title: string;
+  description?: string;
+  path: string;
+  /** Keep the page out of search results (it still passes link equity). */
+  noindex?: boolean;
+}): Metadata {
   return {
     title: { absolute: title },
+    ...(noindex && { robots: { index: false, follow: true } }),
     description,
     alternates: { canonical: path },
     openGraph: { title, description, url: path, siteName: site.name, locale: "en_GB", type: "website" },

@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -12,6 +13,7 @@ import { controlCls, Field, Honeypot, SelectChevron, SubmitButton } from "./form
 
 export function QuoteForm({ defaultService }: { defaultService?: string }) {
   const uid = useId();
+  const router = useRouter();
   const [status, setStatus] = useState<FormStatus>("idle");
   const [serverError, setServerError] = useState<string | null>(null);
   const {
@@ -32,30 +34,13 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
     if (res.ok) {
       setStatus("success");
       reset();
+      router.push("/thanks/");
     } else {
       setStatus("error");
       setServerError(res.error);
     }
   });
 
-  if (status === "success") {
-    return (
-      <div className="flex flex-col gap-3.5 rounded-[20px] border border-brand bg-panel p-8 sm:p-10" role="status">
-        <div className="grid size-12 place-items-center rounded-full bg-brand text-[22px] font-bold text-[#111]" aria-hidden>
-          ✓
-        </div>
-        <h3 className="font-heading text-2xl">Thanks — we’ll be in touch.</h3>
-        <p className="text-[15px] leading-relaxed font-light text-muted-dark">We usually reply within one working day.</p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="self-start text-sm font-medium text-brand hover:text-brand-hover"
-        >
-          Send another request
-        </button>
-      </div>
-    );
-  }
 
   const id = (n: string) => `${uid}-${n}`;
   const describedBy = (n: keyof EnquiryInput) => (errors[n] ? `${id(n)}-error` : undefined);
@@ -121,7 +106,7 @@ export function QuoteForm({ defaultService }: { defaultService?: string }) {
           {serverError}
         </p>
       )}
-      <SubmitButton submitting={status === "submitting"}>Request my free quote</SubmitButton>
+      <SubmitButton submitting={status === "submitting" || status === "success"}>Request my free quote</SubmitButton>
       <p className="col-span-full text-center text-[13px] text-faint-dark">
         Prefer to talk? Call{" "}
         <a href={site.phoneHref} className="text-brand underline underline-offset-2 hover:text-brand-hover">

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about/", priority: 0.7 },
     { path: "/information/", priority: 0.7 },
     { path: "/contact/", priority: 0.8 },
+    { path: "/quote/", priority: 0.8 },
     { path: "/privacy-policy/", priority: 0.2 },
   ];
   return pages.map((p) => ({ url: `${site.url}${p.path}`, changeFrequency: "monthly", priority: p.priority }));

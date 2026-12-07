@@ -40,7 +40,7 @@ export function Footer() {
               <li><Link className={linkCls} href="/about/">About us</Link></li>
               <li><Link className={linkCls} href="/#services">Services</Link></li>
               <li><Link className={linkCls} href="/information/">FAQs</Link></li>
-              <li><a className={linkCls} href="#contact">Free quote</a></li>
+              <li><Link className={linkCls} href="/quote/">Free quote</Link></li>
               <li><Link className={linkCls} href="/privacy-policy/">Privacy policy</Link></li>
             </ul>
           </nav>

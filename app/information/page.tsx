@@ -71,6 +71,7 @@ export default function FaqPage() {
           mainEntity: faqs.map((f) => ({
             "@type": "Question",
             name: f.q,
+            answerCount: 1,
             acceptedAnswer: {
               "@type": "Answer",
               text: [...f.paras, ...(f.rows ?? []).map((r) => `${r.k}: ${r.v}.`)].join(" "),

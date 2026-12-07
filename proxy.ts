@@ -2,7 +2,15 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { serviceSlugs } from "@/content/service-slugs";
 
-const topLevelPages = new Set<string>(["about", "information", "contact", "privacy-policy", ...serviceSlugs]);
+const topLevelPages = new Set<string>([
+  "about",
+  "information",
+  "contact",
+  "quote",
+  "thanks",
+  "privacy-policy",
+  ...serviceSlugs,
+]);
 
 /**
  * Service pages live at the root (`/[slug]/`). With Cache Components the page shell starts

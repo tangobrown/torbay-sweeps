@@ -35,21 +35,21 @@ const trust = [
 const aboutCards = [
   {
     title: "Industry knowledge",
-    body: "Years of experience in the trade means we understand the importance of keeping your home safe.",
+    body: "Owner Pete is an ex-retained firefighter for Devon and Somerset Fire & Rescue, so understands the importance of keeping your home safe.",
     image: van,
     alt: "Pete in the Torbay Sweeps van",
     contain: false,
   },
   {
     title: "HETAS approved",
-    body: "A HETAS approved installer and chimney sweep, offering a range of services to a variety of properties.",
+    body: "We are a fully insured business and a HETAS approved installer and chimney sweep, offering a range of services to a variety of properties.",
     image: hetas,
     alt: "HETAS registered installer logo",
     contain: true,
   },
   {
-    title: "Modern equipment",
-    body: "We use the latest tools and camera inspections to ensure an efficient service and the best possible clean.",
+    title: "Quality equipment",
+    body: "We use only the best equipment for sweeps and inspections, to ensure an effective and efficient service and increase our cleaning capabilities.",
     image: cctvCamera,
     alt: "CCTV chimney inspection camera set up beside a stove",
     contain: false,

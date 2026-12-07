@@ -16,10 +16,20 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async headers() {
+    return [
+      {
+        // Keep preview and *.vercel.app copies out of search results so they can't compete
+        // with torbaysweeps.co.uk as duplicate content. The live domain never gets this header.
+        source: "/:path*",
+        missing: [{ type: "host", value: "torbaysweeps.co.uk" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Old WordPress pages and common guesses that aren't routes on the new site.
-      { source: "/quote", destination: "/contact/", permanent: true },
       { source: "/faq", destination: "/information/", permanent: true },
       { source: "/faqs", destination: "/information/", permanent: true },
       { source: "/services", destination: "/#services", permanent: true },
